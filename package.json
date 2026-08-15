@@ -1,0 +1,15 @@
+{
+  "name": "lantern-ko-mascot-only",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lantern-ko 3D companion mascot extract from animenexus-lan15",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "three": ">=0.160",
+    "@react-three/fiber": ">=8",
+    "@react-three/drei": ">=9",
+    "zustand": ">=4",
+    "next": ">=14"
+  }
+}
