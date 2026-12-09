@@ -44,7 +44,7 @@ The generated comparison displays:
 - 90° clockwise (curl at top, tapered end toward bottom),
 - 90° counter-clockwise (tapered end toward top, curl at bottom).
 
-Both rotations preserve the source artwork. The sheet does not prove which orientation is correct in the final hairstyle. The correct choice depends on which end attaches to the crown and how the curl follows the full-body reference. Keep both as alternatives until that attachment is verified. Never overwrite `mascot-assets/IMG_2239.png`.
+Both rotations preserve the source artwork. The full-body reference resolves the broad orientation: the curl rises above the crown, with the curled loop at the top and the tapered strand descending towards the hair. This matches the 90° clockwise preview. Treat clockwise as the selected orientation for a derived assembly copy; keep the source export unchanged. The precise attachment point still needs pixel-alignment testing. Never overwrite `mascot-assets/IMG_2239.png`.
 
 ## Safe next operation
 
