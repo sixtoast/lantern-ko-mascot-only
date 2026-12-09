@@ -17,7 +17,7 @@ placements = [
     ("IMG_2235.png", (298, 25, 99, 145)),     # viewer-right ear
     ("IMG_2227.png", (148, 115, 170, 155)),   # face base
     ("IMG_2236.png", (112, 126, 251, 157)),   # front bob
-    ("IMG_2239.png", (187, 8, 88, 126)),      # clockwise-derived curl
+    ("IMG_2239.png", (190, 10, 76, 96)),      # clockwise-derived curl
 ]
 face_details = [
     ("IMG_2198.png", (155, 148, 48, 51)),     # viewer-left open eye candidate
