@@ -98,3 +98,12 @@ Do not scale every component independently just to make its bounding box fit. Pr
 6. Boot pair width and spacing against the skirt hem.
 
 Next, create a complete body/clothing/limb overlay and record its transforms. No final scale or pivot should be locked until the whole character silhouette is reviewed together.
+
+
+## 8. Correction: preserve source-part aspect ratios (2026-12-09)
+
+Review of the previous clothing overlay exposed a methodological error: the earlier script resized alpha-cropped silhouettes directly to independently chosen width/height boxes. This could distort source artwork, particularly the bow and collar. That preview must not be used as a proportion reference.
+
+The assembly script now fits each cropped source silhouette inside a target guide while preserving its native aspect ratio. It writes a fit-measurements report and a 50% reference overlay. This removes non-uniform scaling, but it does **not** solve placement registration: the x/y guides are still provisional, and the overlay still shows positional and scale differences relative to the finished illustration.
+
+Next alignment pass must use shared garment landmarks (neck/bow centre, shoulder/cape junctions, dress hem, cape corners) and should not lock any transform until the composite is reviewed. The source PNGs remain unchanged.
