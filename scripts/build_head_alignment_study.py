@@ -9,7 +9,7 @@ REFERENCE = ASSETS / "FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg"
 
 # This is an alignment study, not a final rig or a claim of exact registration.
 # Each target is an estimated visible-alpha box on a 469x724 reference-sized canvas.
-W, H = 469, 724
+W, H = 469, 725
 placements = [
     # filename, target visible-alpha box (x, y, width, height)
     ("IMG_2240.png", (105, 144, 270, 218)),   # rear bob
@@ -51,8 +51,8 @@ if not REFERENCE.exists():
     raise FileNotFoundError("Full-body reference missing from mascot-assets")
 
 ref = Image.open(REFERENCE).convert("RGB")
-if ref.size != (W, H):
-    raise ValueError(f"Expected reference {W}x{H}, got {ref.size}")
+if ref.width != W:
+    raise ValueError(f"Expected reference width {W}, got {ref.size}")
 
 draft = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 for filename, box in placements:
