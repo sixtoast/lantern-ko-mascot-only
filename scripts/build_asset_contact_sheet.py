@@ -1,5 +1,6 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+import csv
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,49 +8,73 @@ ASSETS = ROOT / "mascot-assets"
 OUT = ROOT / "derived-assets" / "contact-sheets"
 OUT.mkdir(parents=True, exist_ok=True)
 
-def font(size=18):
+def font(size):
     for candidate in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
                       "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"):
         if Path(candidate).exists():
             return ImageFont.truetype(candidate, size)
     return ImageFont.load_default()
 
-label_font = font(17)
-small_font = font(13)
-files = sorted(p for p in ASSETS.glob("*.png") if p.is_file())
-thumb_w, thumb_h = 210, 220
-label_h, pad = 30, 16
-cols = 5
-rows = math.ceil(len(files) / cols)
-cell_w, cell_h = thumb_w + pad * 2, thumb_h + label_h + pad * 2
-sheet = Image.new("RGB", (cols * cell_w + pad, rows * cell_h + pad), "#e8e5e1")
-draw = ImageDraw.Draw(sheet)
+def checkerboard(size):
+    bg = Image.new("RGB", size, "#dedbd7")
+    d = ImageDraw.Draw(bg)
+    tile = 18
+    for y in range(0, size[1], tile):
+        for x in range(0, size[0], tile):
+            if (x // tile + y // tile) % 2:
+                d.rectangle((x, y, x + tile - 1, y + tile - 1), fill="#c9c6c2")
+    return bg
 
-for i, path in enumerate(files):
-    im = Image.open(path).convert("RGBA")
-    im.thumbnail((thumb_w, thumb_h), Image.Resampling.LANCZOS)
-    x = pad + (i % cols) * cell_w
-    y = pad + (i // cols) * cell_h
-    draw.rounded_rectangle((x, y, x + thumb_w + pad * 2, y + thumb_h + label_h + pad), radius=10, fill="#f8f7f5")
-    checker = Image.new("RGB", (thumb_w, thumb_h), "#d9d6d2")
-    cd = ImageDraw.Draw(checker)
-    tile = 16
-    for yy in range(0, thumb_h, tile):
-        for xx in range(0, thumb_w, tile):
-            if (xx // tile + yy // tile) % 2:
-                cd.rectangle((xx, yy, xx + tile, yy + tile), fill="#c8c5c1")
-    px = (thumb_w - im.width) // 2
-    py = (thumb_h - im.height) // 2
-    checker.paste(im, (px, py), im)
-    sheet.paste(checker, (x + pad, y + pad))
-    draw.text((x + pad, y + thumb_h + pad + 4), path.stem, fill="#292624", font=label_font)
+def make_sheet(paths, filename, columns=3):
+    paths = [p for p in paths if p.exists()]
+    tw, th, pad, label_h = 260, 260, 18, 34
+    cw, ch = tw + pad * 2, th + label_h + pad * 2
+    rows = math.ceil(len(paths) / columns)
+    sheet = Image.new("RGB", (columns * cw + pad, rows * ch + pad), "#e8e5e1")
+    draw = ImageDraw.Draw(sheet)
+    for i, path in enumerate(paths):
+        with Image.open(path) as source:
+            im = source.convert("RGBA")
+        im.thumbnail((tw - 16, th - 16), Image.Resampling.LANCZOS)
+        x, y = pad + (i % columns) * cw, pad + (i // columns) * ch
+        draw.rounded_rectangle((x, y, x + cw - 4, y + ch - 4), radius=10, fill="#f8f7f5")
+        bg = checkerboard((tw, th))
+        bg.paste(im, ((tw - im.width) // 2, (th - im.height) // 2), im)
+        sheet.paste(bg, (x + pad, y + pad))
+        draw.text((x + pad, y + th + pad + 3), path.stem, fill="#292624", font=font(19))
+    sheet.save(OUT / filename, quality=94)
 
-sheet.save(OUT / "all-parts-contact-sheet.jpg", quality=92)
+files = sorted(ASSETS.glob("*.png"))
+make_sheet(files, "all-parts-contact-sheet.jpg", columns=5)
 
-# A compact source manifest makes later assembly transforms traceable.
+groups = {
+    "face-details-contact-sheet.jpg": list(range(2198, 2227)),
+    "head-hair-hood-contact-sheet.jpg": [2227, 2233, 2234, 2235, 2236, 2237, 2238, 2239, 2240],
+    "clothing-accessories-contact-sheet.jpg": [2242, 2243, 2244, 2245, 2246, 2247, 2250],
+    "hand-arm-contact-sheet.jpg": [2259, 2260, 2261, 2262, 2263, *range(2283, 2295)],
+    "leg-boot-contact-sheet.jpg": list(range(2264, 2283)),
+}
+for filename, ids in groups.items():
+    make_sheet([ASSETS / f"IMG_{n}.png" for n in ids], filename, columns=3)
+
+# Dimensions plus visible-alpha bounds, retaining original file coordinates.
+with (OUT / "asset-geometry.csv").open("w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["file", "width", "height", "alpha_left", "alpha_top", "alpha_right_exclusive", "alpha_bottom_exclusive", "visible_width", "visible_height"])
+    for path in files:
+        with Image.open(path) as source:
+            im = source.convert("RGBA")
+            alpha = im.getchannel("A")
+            bbox = alpha.point(lambda v: 255 if v > 8 else 0).getbbox()
+            if bbox:
+                left, top, right, bottom = bbox
+                writer.writerow([path.name, im.width, im.height, left, top, right, bottom, right-left, bottom-top])
+            else:
+                writer.writerow([path.name, im.width, im.height, "", "", "", "", 0, 0])
+
 lines = ["# Source asset dimensions", "", "| File | Width | Height |", "|---|---:|---:|"]
 for path in files:
     with Image.open(path) as im:
         lines.append(f"| `{path.name}` | {im.width} | {im.height} |")
 (OUT / "source-dimensions.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"Generated contact sheet for {len(files)} PNG source parts.")
+print(f"Generated five focused sheets, one overview, and alpha geometry for {len(files)} PNG source parts.")
