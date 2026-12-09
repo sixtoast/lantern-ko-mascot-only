@@ -8,14 +8,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 REFERENCE = ASSETS / "FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg"
 W, H = 469, 725
 
-# Provisional visual placement only. Layer order follows the user's confirmed
-# construction notes: inner/back cape -> dress -> outer cape.
+# Revised visible-alpha boxes, estimated against the supplied full-body reference.
+# These are deliberately smaller for the collar/bow and wider/lower for the cape.
+# They remain review coordinates, not approved rig transforms.
 placements = [
-    ("IMG_2242.png", (60, 366, 349, 247)),  # inner/back cape
-    ("IMG_2250.png", (137, 350, 195, 236)), # dress
-    ("IMG_2243.png", (49, 369, 371, 264)),  # outer cape panels
-    ("IMG_2244.png", (143, 333, 184, 86)),  # ruffled collar
-    ("IMG_2245.png", (175, 319, 119, 119)), # bow assembly
+    ("IMG_2242.png", (39, 405, 391, 278)),   # inner/back cape
+    ("IMG_2250.png", (145, 397, 179, 215)),  # dress
+    ("IMG_2243.png", (31, 402, 407, 282)),   # outer cape panels
+    ("IMG_2244.png", (191, 370, 87, 49)),    # ruffled collar
+    ("IMG_2245.png", (197, 367, 82, 78)),    # bow assembly
 ]
 
 def alpha_crop(path):
@@ -30,28 +31,43 @@ for filename, (x, y, w, h) in placements:
     part = alpha_crop(ASSETS / filename).resize((w, h), Image.Resampling.LANCZOS)
     canvas.alpha_composite(part, (x, y))
 
-# Checkerboard makes transparency visible.
-bg = Image.new("RGB", (W, H), "#ddd9d5")
-d = ImageDraw.Draw(bg)
-for y in range(0, H, 18):
-    for x in range(0, W, 18):
-        if (x // 18 + y // 18) % 2:
-            d.rectangle((x, y, x+17, y+17), fill="#c8c4c0")
-bg_rgba = bg.convert("RGBA")
-bg_rgba.alpha_composite(canvas)
-bg = bg_rgba.convert("RGB")
+def checker(size):
+    bg = Image.new("RGB", size, "#ddd9d5")
+    d = ImageDraw.Draw(bg)
+    tile = 18
+    for y in range(0, size[1], tile):
+        for x in range(0, size[0], tile):
+            if (x // tile + y // tile) % 2:
+                d.rectangle((x, y, x + tile - 1, y + tile - 1), fill="#c8c4c0")
+    return bg
 
 ref = Image.open(REFERENCE).convert("RGB")
-sheet = Image.new("RGB", (W*2 + 72, H + 92), "#25232a")
+if ref.size != (W, H):
+    raise ValueError(f"Expected reference {(W, H)}, got {ref.size}")
+
+# Half-opacity overlay is the useful registration check: misplaced edges remain visible.
+overlay = ref.convert("RGBA")
+overlay.alpha_composite(canvas, (0, 0))
+overlay = Image.blend(ref, overlay.convert("RGB"), 0.5)
+
+panel_w, panel_h, margin, title_h = W, H, 24, 44
+sheet = Image.new("RGB", (panel_w * 3 + margin * 4, panel_h + title_h + margin * 2), "#25232a")
 draw = ImageDraw.Draw(sheet)
 try:
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
 except OSError:
     font = ImageFont.load_default()
-draw.text((24, 18), "Original full-body reference", fill="white", font=font)
-draw.text((W+48, 18), "Provisional clothing stack", fill="white", font=font)
-sheet.paste(ref, (24, 56))
-sheet.paste(bg, (W+48, 56))
-sheet.save(OUT / "clothing-assembly-alignment-study.jpg", quality=94)
+
+panels = [
+    ("Original reference", ref),
+    ("Revised clothing stack", Image.alpha_composite(checker((W, H)).convert("RGBA"), canvas).convert("RGB")),
+    ("50% registration overlay", overlay),
+]
+for i, (label, image) in enumerate(panels):
+    x = margin + i * (panel_w + margin)
+    draw.text((x, margin), label, fill="white", font=font)
+    sheet.paste(image, (x, margin + title_h))
+
+sheet.save(OUT / "clothing-assembly-alignment-study.jpg", quality=95)
 canvas.save(OUT / "clothing-assembly-provisional.png")
-print("Generated provisional clothing stack. Placement and scale are estimates, not final registration.")
+print("Generated revised clothing scale/alignment study and 50% reference overlay. Coordinates remain estimates for visual review.")
