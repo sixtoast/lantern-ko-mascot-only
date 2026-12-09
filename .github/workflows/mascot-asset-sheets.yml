@@ -6,6 +6,7 @@ on:
     paths:
       - "mascot-assets/**"
       - "scripts/build_asset_contact_sheet.py"
+      - "scripts/build_head_alignment_study.py"
       - ".github/workflows/mascot-asset-sheets.yml"
   workflow_dispatch:
 
@@ -25,7 +26,9 @@ jobs:
       - name: Install image library
         run: python -m pip install Pillow
       - name: Generate contact sheet and dimensions
-        run: python scripts/build_asset_contact_sheet.py
+        run: |
+          python scripts/build_asset_contact_sheet.py
+          python scripts/build_head_alignment_study.py
       - name: Upload inspection outputs
         uses: actions/upload-artifact@v4
         with:
