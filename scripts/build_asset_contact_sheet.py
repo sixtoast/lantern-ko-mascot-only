@@ -77,4 +77,28 @@ for path in files:
     with Image.open(path) as im:
         lines.append(f"| `{path.name}` | {im.width} | {im.height} |")
 (OUT / "source-dimensions.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"Generated five focused sheets, one overview, and alpha geometry for {len(files)} PNG source parts.")
+
+# Orientation comparison for the user-confirmed sideways-exported hair curl.
+# Keep both rotations as labelled previews; neither is selected as canonical.
+curl_path = ASSETS / "IMG_2239.png"
+if curl_path.exists():
+    with Image.open(curl_path) as source:
+        original = source.convert("RGBA")
+    variants = [
+        ("Source export", original),
+        ("90 degrees clockwise", original.rotate(-90, expand=True, resample=Image.Resampling.BICUBIC)),
+        ("90 degrees counter-clockwise", original.rotate(90, expand=True, resample=Image.Resampling.BICUBIC)),
+    ]
+    tw, th, pad, label_h = 300, 300, 18, 42
+    sheet = Image.new("RGB", (3 * (tw + 2 * pad) + pad, th + label_h + 2 * pad), "#e8e5e1")
+    draw = ImageDraw.Draw(sheet)
+    for i, (label, im) in enumerate(variants):
+        im.thumbnail((tw - 20, th - 20), Image.Resampling.LANCZOS)
+        bg = checkerboard((tw, th))
+        bg.paste(im, ((tw - im.width) // 2, (th - im.height) // 2), im)
+        x = pad + i * (tw + 2 * pad)
+        sheet.paste(bg, (x + pad, pad))
+        draw.text((x + pad, th + pad + 5), label, fill="#292624", font=font(17))
+    sheet.save(OUT / "IMG_2239-orientation-comparison.jpg", quality=94)
+
+print(f"Generated focused sheets, orientation comparison, and alpha geometry for {len(files)} PNG source parts.")
