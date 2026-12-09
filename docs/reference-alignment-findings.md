@@ -66,3 +66,35 @@ Build a derived assembly sheet with:
 5. labelled pivot markers and provisional/confirmed status.
 
 The assembly sheet should preserve each original PNG as an independent layer and record any transforms. If the exact transparent source files cannot be assembled programmatically in the current environment, do not fake a composite; continue with documented alignment findings until the source files can be processed.
+
+
+## 6. Revised clothing registration pass (2026-12-09)
+
+A second derived clothing study was generated with a 50% overlay against the full-body reference. The first pass clearly overscaled the collar and bow and placed the garment stack too high. The revised study reduces those neck details and broadens/lowers the cape placement.
+
+Current review boxes (x, y, width, height on the 469 × 725 reference canvas):
+
+| Part | Provisional box |
+|---|---:|
+| Inner/back cape (IMG_2242.png) | (39, 405, 391, 278) |
+| Dress (IMG_2250.png) | (145, 397, 179, 215) |
+| Outer cape (IMG_2243.png) | (31, 402, 407, 282) |
+| Collar (IMG_2244.png) | (191, 370, 87, 49) |
+| Bow (IMG_2245.png) | (197, 367, 82, 78) |
+
+The overlay is a diagnostic, not approval. It indicates the neck cluster is now closer in scale, but the lower central lining from the inner cape still shows beneath the dress in the draft. The dress/inner-cape overlap and exact vertical registration need another pass before this stack is accepted. The outer cape's spread is closer to the reference silhouette, but panel edge registration is not yet pixel-accurate.
+
+The new output clothing-assembly-alignment-study.jpg contains the reference, revised isolated stack and 50% overlay. Source artwork remains unchanged.
+
+## 7. Proportion review priorities
+
+Do not scale every component independently just to make its bounding box fit. Preserve each part's aspect ratio and judge the whole silhouette using these landmarks:
+
+1. Hood/face width against shoulder/cape width.
+2. Chin-to-bow distance and bow size against the face.
+3. Shoulder line against the dress bodice.
+4. Dress hem against cape interior and top of the boots.
+5. Cape lower corners against the character's hand/boot vertical positions.
+6. Boot pair width and spacing against the skirt hem.
+
+Next, create a complete body/clothing/limb overlay and record its transforms. No final scale or pivot should be locked until the whole character silhouette is reviewed together.
