@@ -3,7 +3,7 @@
 **Status:** First-pass inventory, based on visual inspection of the uploaded transparent PNGs and the creator's clarifications.  
 **Scope:** Character artwork only. The full-body visual reference is now available; the lantern body and lantern components are still not present as separate rig assets.
 
-**Full-body reference:** [FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg](../mascot-assets/FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg). See [full-body reference analysis](full-body-reference-analysis.md) for the assembly landmarks and pose caveats.
+**Full-body reference:** [FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg](../mascot-assets/FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg). See [full-body reference analysis](full-body-reference-analysis.md) for the assembly landmarks and pose caveats, and [reference alignment findings](reference-alignment-findings.md) for provisional leg/boot and arm comparisons.
 
 This is an organisation and rig-planning document, not a claim that every piece is already rig-ready. Preserve the original files unchanged.
 
@@ -76,7 +76,7 @@ These are visual candidate groupings, not confirmed left/right assignments or a 
 
 ## 6. Rig-readiness checks before building the rig
 
-1. **Create a reference-aligned assembly preview:** use the supplied full-body JPEG for overall proportions and silhouette, while keeping the asymmetric lantern-holding pose distinct from a neutral rig bind pose. See [full-body reference analysis](full-body-reference-analysis.md).
+1. **Create a reference-aligned assembly preview:** use the supplied full-body JPEG for overall proportions and silhouette, while keeping the asymmetric lantern-holding pose distinct from a neutral rig bind pose. See [full-body reference analysis](full-body-reference-analysis.md) and [reference alignment findings](reference-alignment-findings.md). Candidate neutral boots are provisionally A + D; verify before locking them.
 2. **Check occlusion:** confirm which pieces sit in front of and behind the face, neck, torso, arms and legs.
 3. **Check joint coverage:** make sure elbows, wrists, knees and ankles do not reveal transparent gaps when rotated.
 4. **Check pose compatibility:** identify which hand, arm, leg and boot assets are alternate pose swaps rather than continuous skeletal parts.
