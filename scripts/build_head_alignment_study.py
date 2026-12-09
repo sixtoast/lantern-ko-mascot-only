@@ -11,18 +11,18 @@ REFERENCE = ASSETS / "FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg"
 # These are an alignment study, not final rig pivots or approved production coordinates.
 W, H = 469, 725
 placements = [
-    ("IMG_2240.png", (107, 146, 255, 174)),   # rear bob, reduced to avoid excess length
-    ("IMG_2233.png", (68, 22, 353, 278)),     # cat hood
+    ("IMG_2240.png", (107, 139, 255, 150)),   # rear bob, reduced to avoid excess length
+    ("IMG_2233.png", (68, 22, 353, 264)),     # cat hood
     ("IMG_2234.png", (76, 79, 91, 105)),      # viewer-left ear
     ("IMG_2235.png", (298, 25, 99, 145)),     # viewer-right ear
-    ("IMG_2227.png", (145, 143, 180, 180)),   # face base
-    ("IMG_2236.png", (112, 133, 251, 183)),   # front bob
-    ("IMG_2239.png", (187, 15, 83, 39)),      # clockwise-derived curl
+    ("IMG_2227.png", (148, 115, 170, 155)),   # face base
+    ("IMG_2236.png", (112, 126, 251, 157)),   # front bob
+    ("IMG_2239.png", (187, 8, 88, 126)),      # clockwise-derived curl
 ]
 face_details = [
-    ("IMG_2198.png", (155, 198, 48, 51)),     # viewer-left open eye candidate
-    ("IMG_2200.png", (263, 196, 48, 48)),     # viewer-right open eye candidate
-    ("IMG_2202.png", (205, 260, 47, 15)),     # small open smile candidate
+    ("IMG_2198.png", (155, 148, 48, 51)),     # viewer-left open eye candidate
+    ("IMG_2200.png", (263, 146, 48, 48)),     # viewer-right open eye candidate
+    ("IMG_2202.png", (205, 202, 47, 15)),     # small open smile candidate
 ]
 
 def alpha_crop(path):
