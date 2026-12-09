@@ -1,7 +1,9 @@
 # Lantern-ko — Character Part Map
 
 **Status:** First-pass inventory, based on visual inspection of the uploaded transparent PNGs and the creator's clarifications.  
-**Scope:** Character artwork only. The lantern body and lantern components have not been uploaded and are intentionally excluded for now.
+**Scope:** Character artwork only. The full-body visual reference is now available; the lantern body and lantern components are still not present as separate rig assets.
+
+**Full-body reference:** [FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg](../mascot-assets/FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg). See [full-body reference analysis](full-body-reference-analysis.md) for the assembly landmarks and pose caveats.
 
 This is an organisation and rig-planning document, not a claim that every piece is already rig-ready. Preserve the original files unchanged.
 
@@ -74,7 +76,7 @@ These are visual candidate groupings, not confirmed left/right assignments or a 
 
 ## 6. Rig-readiness checks before building the rig
 
-1. **Create a neutral composite:** assemble the head, hair, hood, dress, cape, arms, hands, legs and boots in their intended resting positions.
+1. **Create a reference-aligned assembly preview:** use the supplied full-body JPEG for overall proportions and silhouette, while keeping the asymmetric lantern-holding pose distinct from a neutral rig bind pose. See [full-body reference analysis](full-body-reference-analysis.md).
 2. **Check occlusion:** confirm which pieces sit in front of and behind the face, neck, torso, arms and legs.
 3. **Check joint coverage:** make sure elbows, wrists, knees and ankles do not reveal transparent gaps when rotated.
 4. **Check pose compatibility:** identify which hand, arm, leg and boot assets are alternate pose swaps rather than continuous skeletal parts.
@@ -83,7 +85,8 @@ These are visual candidate groupings, not confirmed left/right assignments or a 
 
 ## 7. Open questions for the next inspection pass
 
-- The cape/dress relationship is now confirmed: `IMG_2242.png` behind the dress (`IMG_2250.png`), with `IMG_2243.png` above the dress. The exact pivot points and how the cape panels overlap each other still need checking in the neutral composite.
+- The full-body appearance reference is now available. It establishes the overall silhouette and which side holds the lantern, but it is an asymmetric presentation pose rather than a neutral bind pose. Exact part alignment and pivots still need a derived composite check.
+- The cape/dress relationship is confirmed: `IMG_2242.png` behind the dress (`IMG_2250.png`), with `IMG_2243.png` above the dress. Exact pivot points and hidden overlap still need checking.
 - Which arm/hand and leg/boot pieces form the neutral standing pose?
 - Which eye and mouth combinations correspond to the intended expressions?
 
