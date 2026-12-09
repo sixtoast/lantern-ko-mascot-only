@@ -7,20 +7,22 @@ OUT = ROOT / "derived-assets" / "contact-sheets"
 OUT.mkdir(parents=True, exist_ok=True)
 REFERENCE = ASSETS / "FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg"
 
-# This is an alignment study, not a final rig or a claim of exact registration.
-# Each target is an estimated visible-alpha box on a 469x724 reference-sized canvas.
+# Provisional visible-alpha boxes measured by eye against the full-body reference.
+# These are an alignment study, not final rig pivots or approved production coordinates.
 W, H = 469, 725
 placements = [
-    # filename, target visible-alpha box (x, y, width, height)
-    ("IMG_2240.png", (105, 144, 270, 218)),   # rear bob
+    ("IMG_2240.png", (107, 146, 255, 174)),   # rear bob, reduced to avoid excess length
     ("IMG_2233.png", (68, 22, 353, 278)),     # cat hood
-    ("IMG_2234.png", (76, 54, 94, 105)),      # viewer-left ear
-    ("IMG_2235.png", (299, 49, 94, 105)),     # viewer-right ear
-    ("IMG_2227.png", (143, 143, 183, 183)),   # face base
+    ("IMG_2234.png", (76, 79, 91, 105)),      # viewer-left ear
+    ("IMG_2235.png", (298, 25, 99, 145)),     # viewer-right ear
+    ("IMG_2227.png", (145, 143, 180, 180)),   # face base
     ("IMG_2236.png", (112, 133, 251, 183)),   # front bob
-    ("IMG_2237.png", (104, 183, 74, 91)),     # viewer-left side lock
-    ("IMG_2238.png", (292, 180, 71, 112)),    # viewer-right side lock
-    ("IMG_2239.png", (187, 15, 83, 39)),      # derived clockwise curl
+    ("IMG_2239.png", (187, 15, 83, 39)),      # clockwise-derived curl
+]
+face_details = [
+    ("IMG_2198.png", (155, 198, 48, 51)),     # viewer-left open eye candidate
+    ("IMG_2200.png", (263, 196, 48, 48)),     # viewer-right open eye candidate
+    ("IMG_2202.png", (205, 260, 47, 15)),     # small open smile candidate
 ]
 
 def alpha_crop(path):
@@ -33,8 +35,7 @@ def alpha_crop(path):
 def paste_to_box(canvas, filename, box):
     x, y, w, h = box
     path = OUT / "IMG_2239-derived-clockwise.png" if filename == "IMG_2239.png" else ASSETS / filename
-    part = alpha_crop(path)
-    part = part.resize((w, h), Image.Resampling.LANCZOS)
+    part = alpha_crop(path).resize((w, h), Image.Resampling.LANCZOS)
     canvas.alpha_composite(part, (x, y))
 
 def checker(size):
@@ -49,7 +50,6 @@ def checker(size):
 
 if not REFERENCE.exists():
     raise FileNotFoundError("Full-body reference missing from mascot-assets")
-
 ref = Image.open(REFERENCE).convert("RGB")
 if ref.width != W:
     raise ValueError(f"Expected reference width {W}, got {ref.size}")
@@ -57,8 +57,10 @@ if ref.width != W:
 draft = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 for filename, box in placements:
     paste_to_box(draft, filename, box)
+# Facial details are placed after the hair so their final scale and spacing can be judged.
+for filename, box in face_details:
+    paste_to_box(draft, filename, box)
 
-# Side-by-side: untouched reference and approximate layered head study.
 panel_w, panel_h, margin, title_h = W, H, 24, 44
 sheet = Image.new("RGB", (panel_w * 2 + margin * 3, panel_h + title_h + margin * 2), "#25232a")
 draw = ImageDraw.Draw(sheet)
@@ -73,7 +75,5 @@ bg = checker((W, H)).convert("RGBA")
 bg.alpha_composite(draft)
 sheet.paste(bg.convert("RGB"), (margin * 2 + panel_w, margin + title_h))
 sheet.save(OUT / "head-assembly-alignment-study.jpg", quality=94)
-
-# Isolated transparent render for pixel-level review.
 draft.save(OUT / "head-assembly-provisional.png")
-print("Generated a provisional head assembly study. Target boxes are estimates and require visual review.")
+print("Generated a revised provisional head study with candidate eyes and mouth. Coordinates remain estimates.")
