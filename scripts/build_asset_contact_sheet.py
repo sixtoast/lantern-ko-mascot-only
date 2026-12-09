@@ -100,5 +100,9 @@ if curl_path.exists():
         sheet.paste(bg, (x + pad, pad))
         draw.text((x + pad, th + pad + 5), label, fill="#292624", font=font(17))
     sheet.save(OUT / "IMG_2239-orientation-comparison.jpg", quality=94)
+    # Reference-matched orientation, saved as a derived asset only.
+    original.rotate(-90, expand=True, resample=Image.Resampling.BICUBIC).save(
+        OUT / "IMG_2239-derived-clockwise.png"
+    )
 
 print(f"Generated focused sheets, orientation comparison, and alpha geometry for {len(files)} PNG source parts.")
