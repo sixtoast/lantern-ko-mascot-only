@@ -33,8 +33,8 @@ The exact expression pairing (which left/right eye and mouth make each expressio
 
 | Source file(s) | Identified part | Intended use | Confidence / notes |
 |---|---|---|---|
-| `IMG_2242.png` | Cream dress/skirt-shaped garment piece with dark-plum shoulder areas and paw-print details | Clothing layer; exact overlap with torso dress needs checking | High for appearance, overlap pending |
-| `IMG_2243.png` | Two long dark-plum cape panels with paw-print details | Separate cape panels for secondary motion | High |
+| `IMG_2242.png` | Inner/back section of the cape, visible behind the dress | Rear cape layer; sits behind `IMG_2250.png` | Confirmed by creator |
+| `IMG_2243.png` | Top/outer section of the cape | Cape layer resting above the dress | Confirmed by creator |
 | `IMG_2244.png` | Dark-plum ruffled collar / neckpiece | Neck accessory, above dress | High |
 | `IMG_2245.png` | Bow with paw-print centre | Bow knot / central bow piece | High |
 | `IMG_2246.png` | Left ribbon of the bow | Left bow tail | Confirmed by creator |
@@ -42,7 +42,7 @@ The exact expression pairing (which left/right eye and mouth make each expressio
 | `IMG_2250.png` | Cream dress torso/body garment with dark-plum sailor collar, buttons, flared skirt and dark hem | Main clothing layer | High |
 | `IMG_2246.png`, `IMG_2247.png` | Bow ribbons | Keep independently movable from the bow centre | Confirmed by creator |
 
-**Overlap check required:** `IMG_2242.png` and `IMG_2250.png` appear to contain related dress/body shapes. Do not assume they are duplicate exports or combine them until their alignment and intended layering are checked in a composite.
+**Confirmed cape/dress stacking order:** `IMG_2242.png` is the inner/back of the cape and sits behind `IMG_2250.png` (the dress). `IMG_2243.png` is the top section of the cape and rests above the dress. Preserve these as separate layers so the cape can be animated independently.
 
 ## 3. Hands, arms and lantern grip
 
@@ -80,7 +80,7 @@ Do not pair these into left/right legs solely by filename order. Pair them by ma
 
 ## 7. Open questions for the next inspection pass
 
-- Which of the two dress-shaped pieces (`IMG_2242.png` and `IMG_2250.png`) is the primary torso/dress layer, and is the other a rear/alternate layer?
+- The cape/dress relationship is now confirmed: `IMG_2242.png` behind the dress (`IMG_2250.png`), with `IMG_2243.png` above the dress. The exact pivot points and how the cape panels overlap each other still need checking in the neutral composite.
 - Which arm/hand and leg/boot pieces form the neutral standing pose?
 - Which eye and mouth combinations correspond to the intended expressions?
 
