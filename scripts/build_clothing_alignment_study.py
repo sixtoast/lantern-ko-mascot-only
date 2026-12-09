@@ -8,13 +8,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 REFERENCE = ASSETS / "FFD5239D-A706-4290-B3AC-A0350D98BBE2.jpeg"
 W, H = 469, 725
 
-# Revised visible-alpha boxes, estimated against the supplied full-body reference.
-# These are deliberately smaller for the collar/bow and wider/lower for the cape.
-# They remain review coordinates, not approved rig transforms.
-placements = [
+# Target regions are placement guides only. Each source part is now fitted
+# INSIDE its guide while preserving its original aspect ratio. Never stretch
+# an extracted alpha silhouette to an arbitrary width/height.
+guides = [
     ("IMG_2242.png", (39, 405, 391, 278)),   # inner/back cape
     ("IMG_2250.png", (145, 397, 179, 215)),  # dress
-    ("IMG_2243.png", (31, 402, 407, 282)),   # outer cape panels
+    ("IMG_2243.png", (31, 402, 407, 282)),   # outer cape
     ("IMG_2244.png", (191, 370, 87, 49)),    # ruffled collar
     ("IMG_2245.png", (197, 367, 82, 78)),    # bow assembly
 ]
@@ -26,10 +26,24 @@ def alpha_crop(path):
         raise ValueError(f"No visible pixels: {path}")
     return im.crop(bbox)
 
+def fit_inside(part, guide):
+    x, y, max_w, max_h = guide
+    scale = min(max_w / part.width, max_h / part.height)
+    width = max(1, round(part.width * scale))
+    height = max(1, round(part.height * scale))
+    fitted = part.resize((width, height), Image.Resampling.LANCZOS)
+    # Centre inside guide; this keeps the guide useful without distorting art.
+    px = x + (max_w - width) // 2
+    py = y + (max_h - height) // 2
+    return fitted, (px, py), (width, height)
+
 canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-for filename, (x, y, w, h) in placements:
-    part = alpha_crop(ASSETS / filename).resize((w, h), Image.Resampling.LANCZOS)
-    canvas.alpha_composite(part, (x, y))
+fit_log = []
+for filename, guide in guides:
+    part = alpha_crop(ASSETS / filename)
+    fitted, pos, size = fit_inside(part, guide)
+    canvas.alpha_composite(fitted, pos)
+    fit_log.append(f"{filename}: guide={guide}; fitted={size}; position={pos}; source_visible={part.size}")
 
 def checker(size):
     bg = Image.new("RGB", size, "#ddd9d5")
@@ -45,10 +59,8 @@ ref = Image.open(REFERENCE).convert("RGB")
 if ref.size != (W, H):
     raise ValueError(f"Expected reference {(W, H)}, got {ref.size}")
 
-# Half-opacity overlay is the useful registration check: misplaced edges remain visible.
-overlay = ref.convert("RGBA")
-overlay.alpha_composite(canvas, (0, 0))
-overlay = Image.blend(ref, overlay.convert("RGB"), 0.5)
+isolated = Image.alpha_composite(checker((W, H)).convert("RGBA"), canvas).convert("RGB")
+overlay = Image.blend(ref, Image.alpha_composite(ref.convert("RGBA"), canvas).convert("RGB"), 0.5)
 
 panel_w, panel_h, margin, title_h = W, H, 24, 44
 sheet = Image.new("RGB", (panel_w * 3 + margin * 4, panel_h + title_h + margin * 2), "#25232a")
@@ -58,16 +70,20 @@ try:
 except OSError:
     font = ImageFont.load_default()
 
-panels = [
+for i, (label, image) in enumerate([
     ("Original reference", ref),
-    ("Revised clothing stack", Image.alpha_composite(checker((W, H)).convert("RGBA"), canvas).convert("RGB")),
+    ("Aspect-ratio-preserved stack", isolated),
     ("50% registration overlay", overlay),
-]
-for i, (label, image) in enumerate(panels):
+]):
     x = margin + i * (panel_w + margin)
     draw.text((x, margin), label, fill="white", font=font)
     sheet.paste(image, (x, margin + title_h))
 
 sheet.save(OUT / "clothing-assembly-alignment-study.jpg", quality=95)
 canvas.save(OUT / "clothing-assembly-provisional.png")
-print("Generated revised clothing scale/alignment study and 50% reference overlay. Coordinates remain estimates for visual review.")
+(OUT / "clothing-fit-measurements.txt").write_text(
+    "Aspect-ratio-preserving fit report. All positions and guide boxes remain provisional.\n"
+    + "\n".join(fit_log) + "\n",
+    encoding="utf-8",
+)
+print("Generated clothing study without distorting source-part aspect ratios.")
