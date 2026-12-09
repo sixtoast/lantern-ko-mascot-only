@@ -56,13 +56,16 @@ The exact expression pairing (which left/right eye and mouth make each expressio
 
 ## 4. Legs and footwear
 
-The following files appear to be a family of leg/boot components and alternate limb poses. The visual inventory supports grouping them, but not yet assigning every piece to a precise joint, side or depth order.
+A visual inspection pass identifies six **candidate three-part leg/boot sets**. Each appears to combine a skin-coloured leg section with gold-trimmed dark cuff, a separate dark-plum rear boot section and a decorated boot front/outer piece:
 
-- **Skin/leg sections with dark-plum cuff or boot-top and gold trim:** `IMG_2264.png`, `IMG_2267.png`, `IMG_2271.png`, `IMG_2274.png`, `IMG_2277.png`, `IMG_2280.png`.
-- **Dark-plum rear boot/leg layers:** `IMG_2265.png`, `IMG_2270.png`, `IMG_2272.png`, `IMG_2275.png`, `IMG_2278.png`, `IMG_2281.png`.
-- **Boot pieces with cream bow details, in differing views/poses:** `IMG_2266.png`, `IMG_2268.png`, `IMG_2273.png`, `IMG_2276.png`, `IMG_2279.png`, `IMG_2282.png`.
+- Candidate A: `IMG_2264.png` + `IMG_2265.png` + `IMG_2266.png` (upright leg; front-facing boot).
+- Candidate B: `IMG_2267.png` + `IMG_2270.png` + `IMG_2268.png` (angled leg; side-view boot).
+- Candidate C: `IMG_2271.png` + `IMG_2272.png` + `IMG_2273.png` (upright leg; side-view boot).
+- Candidate D: `IMG_2274.png` + `IMG_2275.png` + `IMG_2276.png` (upright leg; front-facing boot).
+- Candidate E: `IMG_2277.png` + `IMG_2278.png` + `IMG_2279.png` (angled leg; side-view boot).
+- Candidate F: `IMG_2280.png` + `IMG_2281.png` + `IMG_2282.png` (upright leg; side-view boot).
 
-Do not pair these into left/right legs solely by filename order. Pair them by matching silhouette, trim, scale and overlap in a test composite.
+These are visual candidate groupings, not confirmed left/right assignments or a confirmed neutral-pose pair. Do not mirror or force-fit pieces. See [`limb-asset-inspection.md`](limb-asset-inspection.md) for the detailed visual notes and arm-asset families.
 
 ## 5. Not supplied yet
 
